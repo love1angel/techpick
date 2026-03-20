@@ -21,15 +21,15 @@ const posts = (await getCollection('blog')).sort(
 		<main>
 			<h1>TechPick — Smart Software Reviews</h1>
 			<p>
-				我们帮你挑选最好用的软件工具。通过真实测评和横向对比，让你少走弯路，快速找到适合自己的工具。
+				Honest, in-depth reviews and head-to-head comparisons of the best software tools — so you can pick the right one without the guesswork.
 			</p>
-			<h2>最新评测</h2>
+			<h2>Latest Reviews</h2>
 			<ul>
 				{posts.map((post) => (
 					<li>
 						<a href={`${base}/blog/${post.id}/`}>{post.data.title}</a>
 						<time datetime={post.data.pubDate.toISOString()}>
-							{post.data.pubDate.toLocaleDateString('zh-CN')}
+							{post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
 						</time>
 					</li>
 				))}
